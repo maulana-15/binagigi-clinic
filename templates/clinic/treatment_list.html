@@ -1,0 +1,38 @@
+{% extends 'app_base.html' %}
+{% block page_title %}Perawatan{% endblock %}
+{% block page_subtitle %}Rekam perawatan{% endblock %}
+
+{% block app_content %}
+<div class="card-app">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0"><i class="bi bi-clipboard2-heart text-gradient"></i> Semua Perawatan</h6>
+    {% if not user.is_patient %}<a href="{% url 'clinic:treatment_create' %}" class="btn-app"><i class="bi bi-plus-lg"></i> Perawatan Baru</a>{% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table-app">
+      <thead><tr><th>Layanan</th><th>Pasien</th><th>Dokter Gigi</th><th>Gigi</th><th>Tanggal</th><th>Biaya</th><th>Status</th>{% if not user.is_patient %}<th class="text-end">Aksi</th>{% endif %}</tr></thead>
+      <tbody>
+        {% for t in treatments %}
+        <tr>
+          <td class="fw-bold">{{ t.service.name|default:"Perawatan" }}</td>
+          <td>{{ t.patient.display_name }}</td>
+          <td>{% if t.dentist %}Dr. {{ t.dentist.display_name }}{% else %}—{% endif %}</td>
+          <td>{% if t.tooth_number %}#{{ t.tooth_number }}{% else %}—{% endif %}</td>
+          <td>{{ t.date|date:"d M Y" }}</td>
+          <td class="fw-bold">Rp {{ t.cost }}</td>
+          <td>{% if t.is_completed %}<span class="badge-app badge-success">Selesai</span>{% else %}<span class="badge-app badge-warning">Berlangsung</span>{% endif %}</td>
+          {% if not user.is_patient %}
+          <td class="text-end">
+            <a href="{% url 'clinic:treatment_update' t.pk %}" class="btn-soft"><i class="bi bi-pencil"></i></a>
+            {% if user.is_admin or user.is_dentist %}<a href="{% url 'clinic:treatment_delete' t.pk %}" class="btn-soft"><i class="bi bi-trash3"></i></a>{% endif %}
+          </td>
+          {% endif %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center py-5 muted"><i class="bi bi-clipboard-x fs-1 d-block mb-2"></i>Belum ada catatan perawatan.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

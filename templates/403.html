@@ -1,0 +1,12 @@
+{% extends 'public_base.html' %}
+{% block title %}Akses Ditolak · BinaGigi Clinic{% endblock %}
+{% block public_content %}
+<section class="section text-center" style="padding:6rem 0;">
+  <div class="container">
+    <i class="bi bi-shield-lock text-gradient" style="font-size:5rem;"></i>
+    <h1 class="section-title mt-3">403 · Akses Ditolak</h1>
+    <p class="muted">Anda tidak memiliki izin untuk melihat area ini dengan peran saat ini.</p>
+    <a href="{% url 'accounts:redirect_dashboard' %}" class="btn-app mt-2"><i class="bi bi-grid-1x2"></i> Buka Dasbor Saya</a>
+  </div>
+</section>
+{% endblock %}

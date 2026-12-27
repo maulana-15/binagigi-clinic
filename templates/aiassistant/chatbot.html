@@ -1,0 +1,76 @@
+{% extends 'public_base.html' %}
+{% block title %}DentaBot · BinaGigi Clinic{% endblock %}
+
+{% block public_content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="pill mb-2"><i class="bi bi-chat-dots"></i> Asisten 24/7</span>
+      <h1 class="section-title">Obrolan dengan DentaBot 🦷</h1>
+      <p class="muted">Tanya tentang janji temu, layanan, jam operasional, harga dan lainnya.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-app">
+          <div class="chat-window" id="chatWindow">
+            <div class="chat-msg bot">Halo! Saya <b>DentaBot</b> 🦷 — asisten gigi virtual Anda. Ada yang bisa saya bantu hari ini?</div>
+          </div>
+          <form id="chatForm" class="d-flex gap-2 mt-3">
+            <input id="chatInput" class="form-control-app" placeholder="Ketik pesan Anda..." autocomplete="off" required>
+            <button class="btn-app" type="submit"><i class="bi bi-send"></i></button>
+          </form>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="badge-app badge-secondary border-0 quick" type="button">Pesan Janji Temu</button>
+            <button class="badge-app badge-secondary border-0 quick" type="button">Jam operasional kami?</button>
+            <button class="badge-app badge-secondary border-0 quick" type="button">Berapa biaya pemutihan gigi?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const win = document.getElementById('chatWindow');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const csrftoken = '{{ csrf_token }}';
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.innerHTML = text;
+    win.appendChild(div);
+    win.scrollTop = win.scrollHeight;
+  }
+
+  async function send(message) {
+    addMsg(message, 'user');
+    const body = new URLSearchParams({ message });
+    try {
+      const res = await fetch("{% url 'aiassistant:chatbot_api' %}", {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      const data = await res.json();
+      setTimeout(() => addMsg(data.reply, 'bot'), 300);
+    } catch (e) {
+      addMsg('Maaf, terjadi kesalahan. Coba lagi.', 'bot');
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = input.value.trim();
+    if (!msg) return;
+    send(msg);
+    input.value = '';
+  });
+
+  document.querySelectorAll('.quick').forEach(b =>
+    b.addEventListener('click', () => send(b.textContent)));
+</script>
+{% endblock %}

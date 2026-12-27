@@ -1,0 +1,32 @@
+{% extends 'app_base.html' %}
+{% block page_title %}Pusat Asisten AI{% endblock %}
+{% block page_subtitle %}Alat gigi cerdas — tidak perlu kunci API{% endblock %}
+
+{% block app_content %}
+<div class="grid-cards cols-3">
+  <a href="{% url 'aiassistant:symptom_checker' %}" class="feature-card text-decoration-none">
+    <div class="feature-icon"><i class="bi bi-heart-pulse"></i></div>
+    <h5 class="fw-bold text-dark">Pemeriksa Gejala</h5>
+    <p class="muted mb-0">Jelaskan gejala Anda dan dapatkan bimbingan instan tentang kondisi kemungkinan, urgensi dan layanan yang tepat.</p>
+  </a>
+  <a href="{% url 'aiassistant:cost_estimator' %}" class="feature-card text-decoration-none">
+    <div class="feature-icon"><i class="bi bi-calculator"></i></div>
+    <h5 class="fw-bold text-dark">Estimasi Biaya</h5>
+    <p class="muted mb-0">Dapatkan rentang harga yang disesuaikan untuk setiap perawatan berdasarkan kompleksitas, jumlah gigi dan asuransi.</p>
+  </a>
+  <a href="{% url 'aiassistant:chatbot' %}" class="feature-card text-decoration-none">
+    <div class="feature-icon"><i class="bi bi-chat-dots"></i></div>
+    <h5 class="fw-bold text-dark">Obrolan DentaBot</h5>
+    <p class="muted mb-0">Tanya tentang janji temu, jam operasional, harga dan layanan — jawaban instan 24/7.</p>
+  </a>
+</div>
+<div class="card-app mt-4">
+  <div class="d-flex align-items-center gap-3">
+    <i class="bi bi-shield-lock text-gradient fs-1"></i>
+    <div>
+      <h6 class="fw-bold mb-1">100% offline & pribadi</h6>
+      <p class="muted mb-0 small">Semua alat AI berjalan pada logika berbasis aturan yang transparan dan terintegrasi dalam aplikasi — tanpa kunci API eksternal, tidak ada data yang keluar dari server Anda.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

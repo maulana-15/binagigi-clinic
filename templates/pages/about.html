@@ -1,0 +1,57 @@
+{% extends 'public_base.html' %}
+{% load static %}
+{% block title %}Tentang · BinaGigi Clinic{% endblock %}
+
+{% block public_content %}
+<section class="hero" style="padding:3.5rem 0;">
+  <div class="container text-center">
+    <span class="pill mb-2"><i class="bi bi-people"></i> Tentang Kami</span>
+    <h1>Merawat senyum sejak <span class="text-gradient">2010</span></h1>
+    <p class="lead mx-auto mt-3">Kami menggabungkan perawatan gigi yang penuh rasa kasih dengan teknologi modern untuk memberikan setiap pasien pengalaman kelas dunia yang nyaman.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="{% static 'img/dc_about.png' %}" class="img-fluid rounded-4 shadow" alt="Klinik kami">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title">Sebuah klinik yang dibangun di sekitar <span class="text-gradient">Anda</span></h2>
+        <p class="muted">Dari pembersihan rutin hingga prosedur lanjutan, tim dokter gigi berpengalaman kami menggunakan peralatan modern di suasana tenang dan menyambut.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-6"><div class="card-app"><i class="bi bi-award feature-icon"></i><h6 class="fw-bold mb-0">Ahli Tersertifikat</h6><span class="muted small">Dokter gigi yang sangat terkualifikasi</span></div></div>
+          <div class="col-6"><div class="card-app"><i class="bi bi-heart-pulse feature-icon"></i><h6 class="fw-bold mb-0">Perawatan Tanpa Nyeri</h6><span class="muted small">Metode lembut dan modern</span></div></div>
+          <div class="col-6"><div class="card-app"><i class="bi bi-cpu feature-icon"></i><h6 class="fw-bold mb-0">Teknologi Terkini</h6><span class="muted small">Digital & dibantu AI</span></div></div>
+          <div class="col-6"><div class="card-app"><i class="bi bi-cash-coin feature-icon"></i><h6 class="fw-bold mb-0">Harga Adil</h6><span class="muted small">Estimasi transparan</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="pill mb-2"><i class="bi bi-bullseye"></i> Nilai Kami</span>
+      <h2 class="section-title">Apa yang mendorong kami</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature-card text-center"><div class="feature-icon mx-auto"><i class="bi bi-emoji-smile"></i></div><h5 class="fw-bold">Pasien Pertama</h5><p class="muted mb-0">Kenyamanan dan kesehatan Anda memandu setiap keputusan yang kami buat.</p></div></div>
+      <div class="col-md-4"><div class="feature-card text-center"><div class="feature-icon mx-auto"><i class="bi bi-shield-check"></i></div><h5 class="fw-bold">Kepercayaan & Keselamatan</h5><p class="muted mb-0">Standar higiene dan privasi yang ketat yang dapat Anda andalkan.</p></div></div>
+      <div class="col-md-4"><div class="feature-card text-center"><div class="feature-icon mx-auto"><i class="bi bi-graph-up-arrow"></i></div><h5 class="fw-bold">Selalu Meningkat</h5><p class="muted mb-0">Kami terus-menerus mengadopsi alat dan teknik terbaik.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stat-strip text-center">
+      <h2 class="text-white fw-bold">Kenali tim yang mencintai apa yang mereka lakukan</h2>
+      <p class="mb-4">Bergabunglah dengan ribuan pasien yang mempercayakan senyum mereka kepada BinaGigi Clinic.</p>
+      <a href="{% url 'accounts:signup' %}" class="btn-ghost"><i class="bi bi-person-plus"></i> Jadi Pasien</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

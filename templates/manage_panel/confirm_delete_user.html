@@ -1,0 +1,19 @@
+{% extends 'app_base.html' %}
+{% block page_title %}Hapus Pengguna{% endblock %}
+
+{% block app_content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card-app text-center">
+      <div class="feature-icon mx-auto" style="background:linear-gradient(135deg,#ef4444,#f97316);"><i class="bi bi-person-x"></i></div>
+      <h5 class="fw-bold mt-3">Hapus Pengguna</h5>
+      <p class="muted">Hapus <strong>{{ object.display_name }}</strong> ({{ object.get_role_display }})? Tindakan ini tidak dapat dibatalkan.</p>
+      <form method="post" class="d-flex gap-2 justify-content-center">
+        {% csrf_token %}
+        <button class="btn-app" style="background:linear-gradient(135deg,#ef4444,#f97316);" type="submit"><i class="bi bi-trash3"></i> Ya, Hapus</button>
+        <a href="{% url 'manage_panel:user_list' %}" class="btn-ghost">Batal</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

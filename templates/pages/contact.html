@@ -1,0 +1,55 @@
+{% extends 'public_base.html' %}
+{% block title %}Kontak · BinaGigi Clinic{% endblock %}
+
+{% block public_content %}
+<section class="hero" style="padding:3.5rem 0;">
+  <div class="container text-center">
+    <span class="pill mb-2"><i class="bi bi-envelope-heart"></i> Kontak Kami</span>
+    <h1>Kami ingin mendengar dari Anda</h1>
+    <p class="lead mx-auto mt-3">Pertanyaan, masukan atau bantuan pemesanan — hubungi kami kapan saja.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card-app mb-3 d-flex flex-row align-items-center gap-3">
+          <div class="feature-icon mb-0"><i class="bi bi-geo-alt"></i></div>
+          <div><h6 class="fw-bold mb-0">Kunjungi</h6><span class="muted small">Jalan Senyum, Kota Gigi</span></div>
+        </div>
+        <div class="card-app mb-3 d-flex flex-row align-items-center gap-3">
+          <div class="feature-icon mb-0"><i class="bi bi-telephone"></i></div>
+          <div><h6 class="fw-bold mb-0">Telepon</h6><span class="muted small">0000-000-0000</span></div>
+        </div>
+        <div class="card-app mb-3 d-flex flex-row align-items-center gap-3">
+          <div class="feature-icon mb-0"><i class="bi bi-envelope"></i></div>
+          <div><h6 class="fw-bold mb-0">Email</h6><span class="muted small">hello@example.com</span></div>
+        </div>
+        <div class="card-app d-flex flex-row align-items-center gap-3">
+          <div class="feature-icon mb-0"><i class="bi bi-clock-history"></i></div>
+          <div><h6 class="fw-bold mb-0">Jam Operasional</h6><span class="muted small">Sen–Sab · 09.00 – 20.00</span></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card-app">
+          {% if sent %}
+          <div class="badge-app badge-success d-block p-3 mb-3"><i class="bi bi-check-circle"></i> Terima kasih! Pesan Anda telah diterima. Kami akan segera menanggapi. (Demo only — tidak ada email yang terkirim sebenarnya.)</div>
+          {% endif %}
+          <h5 class="fw-bold mb-3">Kirimkan pesan kepada kami</h5>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label-app">Nama</label><input class="form-control-app" name="name" placeholder="Nama Anda" required></div>
+              <div class="col-md-6"><label class="form-label-app">Email</label><input type="email" class="form-control-app" name="email" placeholder="anda@contoh.com" required></div>
+              <div class="col-12"><label class="form-label-app">Subjek</label><input class="form-control-app" name="subject" placeholder="Apa yang bisa kami bantu?"></div>
+              <div class="col-12"><label class="form-label-app">Pesan</label><textarea class="form-control-app" name="message" rows="4" placeholder="Ketik pesan Anda..." required></textarea></div>
+              <div class="col-12"><button class="btn-app" type="submit"><i class="bi bi-send"></i> Kirim Pesan</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

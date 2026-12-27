@@ -1,0 +1,237 @@
+{% extends 'public_base.html' %}
+{% load static %}
+{% block title %}BinaGigi Clinic · Perawatan Gigi Modern & Manajemen Klinik{% endblock %}
+
+{% block public_content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 animate-rise">
+        <span class="pill mb-3"><i class="bi bi-patch-check-fill"></i> Dipercaya oleh 10.000+ senyuman</span>
+        <h1>Perawatan gigi modern,<br><span class="text-gradient">didukung teknologi.</span></h1>
+        <p class="lead mt-3">Dari X-ray digital dan scanner 3D hingga perawatan tanpa nyeri — BinaGigi Clinic menghadirkan perawatan gigi kelas dunia dan manajemen klinik pintar di satu tempat.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{% url 'accounts:signup' %}" class="btn-app"><i class="bi bi-calendar-plus"></i> Pesan Janji Temu</a>
+          <a href="{% url 'aiassistant:symptom_checker' %}" class="btn-ghost"><i class="bi bi-robot"></i> Pemeriksa Gejala AI</a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 mt-4">
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-shield-fill-check fs-4 text-gradient"></i><div><div class="fw-bold">Sertifikasi</div><div class="muted small">Dokter gigi ahli</div></div></div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-emoji-smile-fill fs-4 text-gradient"></i><div><div class="fw-bold">Tanpa Nyeri</div><div class="muted small">Perawatan lembut</div></div></div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-clock-fill fs-4 text-gradient"></i><div><div class="fw-bold">24/7</div><div class="muted small">Pesan online</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-media">
+          <img src="{% static 'img/dc_hero.png' %}" alt="Perawatan gigi" class="main">
+          <img src="{% static 'img/dc_tooth3d.png' %}" alt="" class="floating-tooth">
+          <div class="floating-badge">
+            <span class="ic"><i class="bi bi-star-fill"></i></span>
+            <div><div class="fw-bold" style="line-height:1;">4,9 / 5</div><div class="muted" style="font-size:.72rem;">2.300+ ulasan</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="container mt-n5" style="margin-top:-2.5rem; position:relative; z-index:5;">
+  <div class="stat-strip">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="num" data-count="10000">10k+</div><div><i class="bi bi-emoji-smile me-1"></i>Pasien Puas</div></div>
+      <div class="col-6 col-md-3"><div class="num" data-count="25">25+</div><div><i class="bi bi-person-badge me-1"></i>Dokter Gigi Ahli</div></div>
+      <div class="col-6 col-md-3"><div class="num" data-count="50000">50k+</div><div><i class="bi bi-clipboard2-heart me-1"></i>Perawatan</div></div>
+      <div class="col-6 col-md-3"><div class="num">15+</div><div><i class="bi bi-award me-1"></i>Tahun Pengalaman</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES + PRICING -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow mb-2">Layanan & Harga Kami</div>
+      <h2 class="section-title">Harga transparan, perawatan ahli</h2>
+      <p class="muted">Tidak ada biaya tersembunyi. Tahu biaya sebelum memesan.</p>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card price-card">
+          {% if forloop.counter == 2 %}<div class="ribbon">POPULER</div>{% endif %}
+          <div class="feature-icon"><i class="bi {{ service.icon }}"></i></div>
+          <h5 class="fw-bold">{{ service.name }}</h5>
+          <p class="muted small">{{ service.description|truncatewords:14 }}</p>
+          <div class="d-flex align-items-center justify-content-between mt-3 pt-3" style="border-top:2px solid var(--border);">
+            <span class="price-tag"><span class="cur">Rp </span><span class="amt">{{ service.price|floatformat:0 }}</span><span class="per">/ kunjungan</span></span>
+            <span class="badge-app badge-info"><i class="bi bi-clock"></i> {{ service.duration_minutes }} menit</span>
+          </div>
+          <a href="{% url 'accounts:signup' %}" class="btn-app w-100 justify-content-center mt-3"><i class="bi bi-calendar-plus"></i> Pesan Sekarang</a>
+        </div>
+      </div>
+      {% empty %}<p class="muted text-center">Jalankan <code>python manage.py seed_demo</code> untuk memuat layanan.</p>{% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'pages:services' %}" class="btn-ghost">Lihat semua layanan <i class="bi bi-arrow-right"></i></a>
+      <a href="{% url 'aiassistant:cost_estimator' %}" class="btn-ghost"><i class="bi bi-calculator"></i> Estimasi Biaya AI</a>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY & MACHINERY -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow mb-2">Teknologi Terkini</div>
+      <h2 class="section-title">Peralatan modern untuk perawatan yang akurat</h2>
+      <p class="muted">Kami berinvestasi dalam mesin gigi terbaru sehingga perawatan Anda lebih cepat, lebih aman dan tanpa nyeri.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="tech-card">
+          <img src="{% static 'img/dc_xray.png' %}" alt="X-Ray Digital">
+          <div class="body"><h6 class="fw-bold mb-1"><i class="bi bi-radioactive text-gradient me-1"></i>X-Ray Digital</h6><p class="muted small mb-0">Citra panoramik radiasi rendah untuk diagnosis yang akurat.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="tech-card">
+          <img src="{% static 'img/dc_scanner.png' %}" alt="Scanner 3D">
+          <div class="body"><h6 class="fw-bold mb-1"><i class="bi bi-badge-3d text-gradient me-1"></i>Scanner Intraoral 3D</h6><p class="muted small mb-0">Cetak digital — tanpa cetakan yang mengerikan, pas sempurna.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="tech-card">
+          <img src="{% static 'img/dc_tools.png' %}" alt="Instrumen Steril">
+          <div class="body"><h6 class="fw-bold mb-1"><i class="bi bi-tools text-gradient me-1"></i>Instrumen Steril</h6><p class="muted small mb-0">Sterilisasi kelas rumah sakit untuk setiap kunjungan.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="tech-card">
+          <img src="{% static 'img/dc_implant.png' %}" alt="Implan">
+          <div class="body"><h6 class="fw-bold mb-1"><i class="bi bi-gem text-gradient me-1"></i>Implan Titanium</h6><p class="muted small mb-0">Penggantian gigi permanen dengan tampilan alami.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="eyebrow mb-2">Mengapa BinaGigi Clinic</div>
+        <h2 class="section-title mb-3">Suatu klinik yang terasa berbeda</h2>
+        <p class="muted">Kami menggabungkan dokter gigi yang peduli dengan perangkat lunak cerdas sehingga seluruh pengalaman Anda — dari pemesanan hingga pembayaran — lancar dan tanpa stres.</p>
+        <div class="d-flex flex-column gap-3 mt-4">
+          <div class="d-flex gap-3"><span class="feature-icon mb-0" style="width:46px;height:46px;font-size:1.2rem;"><i class="bi bi-diagram-3"></i></span><div><h6 class="fw-bold mb-0">Pencitraan Gigi Digital</h6><span class="muted small">Setiap gigi dilacak dan divisualisasikan.</span></div></div>
+          <div class="d-flex gap-3"><span class="feature-icon mb-0" style="width:46px;height:46px;font-size:1.2rem;"><i class="bi bi-robot"></i></span><div><h6 class="fw-bold mb-0">Asisten AI Bawaan</h6><span class="muted small">Pemeriksaan gejala & estimasi instan.</span></div></div>
+          <div class="d-flex gap-3"><span class="feature-icon mb-0" style="width:46px;height:46px;font-size:1.2rem;"><i class="bi bi-receipt-cutoff"></i></span><div><h6 class="fw-bold mb-0">Tagihan Mudah</h6><span class="muted small">Tagihan jelas, pembayaran online.</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-calendar2-check"></i></div><h6 class="fw-bold">Jadwal Cerdas</h6><p class="muted small mb-0">Prediksi no-show AI menjaga kalender tetap penuh.</p></div></div>
+          <div class="col-sm-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-capsule-pill"></i></div><h6 class="fw-bold">e-Resep</h6><p class="muted small mb-0">Resep dapat dicetak dengan detail dosis.</p></div></div>
+          <div class="col-sm-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-bar-chart-line"></i></div><h6 class="fw-bold">Analitik Langsung</h6><p class="muted small mb-0">Pendapatan, pertumbuhan & wawasan perawatan.</p></div></div>
+          <div class="col-sm-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-shield-lock"></i></div><h6 class="fw-bold">Pribadi & Aman</h6><p class="muted small mb-0">Data Anda tetap aman dan rahasia.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5"><div class="eyebrow mb-2">Cara Kerja</div><h2 class="section-title">Kunjungan Anda dalam 4 langkah sederhana</h2></div>
+    <div class="row g-4">
+      <div class="col-md-3"><div class="step"><div class="num"><i class="bi bi-calendar-plus"></i></div><h6 class="fw-bold">1. Pesan Online</h6><p class="muted small">Pilih dokter gigi, layanan, tanggal & waktu dalam hitungan detik.</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="num"><i class="bi bi-clipboard2-pulse"></i></div><h6 class="fw-bold">2. Pemeriksaan</h6><p class="muted small">X-ray digital & scan 3D untuk diagnosis yang akurat.</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="num"><i class="bi bi-tooth"></i></div><h6 class="fw-bold">3. Perawatan Tanpa Nyeri</h6><p class="muted small">Prosedur modern dan lembut oleh tangan ahli.</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="num"><i class="bi bi-emoji-laughing"></i></div><h6 class="fw-bold">4. Senyum Cerah</h6><p class="muted small">Pulang senang dengan bimbingan perawatan pasca.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <img src="{% static 'img/dc_team.png' %}" alt="Tim dokter gigi kami" class="img-fluid" style="border-radius:var(--radius-lg); border:3px solid #fff; box-shadow:var(--shadow-lg);">
+      </div>
+      <div class="col-lg-6">
+        <div class="eyebrow mb-2">Kirimai Tim</div>
+        <h2 class="section-title mb-3">Dokter gigi yang dapat dipercaya</h2>
+        <p class="muted">Spesialis kami membawa tahun pengalaman di perawatan gigi umum, kosmetik dan bedah — semuanya berkomitmen pada perawatan yang lembut dan mengutamakan pasien.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-6"><div class="card-app d-flex align-items-center gap-2"><i class="bi bi-award-fill text-gradient fs-3"></i><div><div class="fw-bold">15+ Tahun</div><div class="muted small">Pengalaman rata-rata</div></div></div></div>
+          <div class="col-6"><div class="card-app d-flex align-items-center gap-2"><i class="bi bi-people-fill text-gradient fs-3"></i><div><div class="fw-bold">25+ Ahli</div><div class="muted small">Di seluruh spesialisasi</div></div></div></div>
+        </div>
+        <a href="{% url 'pages:about' %}" class="btn-ghost mt-4">Pelajari lebih lanjut tentang kami <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+{% if reviews %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5"><div class="eyebrow mb-2">Testimoni</div><h2 class="section-title">Disukai oleh pasien</h2></div>
+    <div class="row g-4">
+      {% for review in reviews %}
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="text-warning mb-2 fs-5">{% for i in "12345"|make_list %}<i class="bi {% if forloop.counter <= review.rating %}bi-star-fill{% else %}bi-star{% endif %}"></i>{% endfor %}</div>
+          <p class="mb-3">"{{ review.comment|default:'Pengalaman hebat di BinaGigi Clinic!' }}"</p>
+          <div class="d-flex align-items-center gap-2 mt-auto"><div class="avatar" style="width:40px;height:40px;">{{ review.patient.initials }}</div><div><div class="fw-bold small">{{ review.patient.display_name }}</div><div class="muted" style="font-size:.72rem;"><i class="bi bi-patch-check-fill text-primary"></i> Pasien Terverifikasi</div></div></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="eyebrow mb-2">FAQ</div>
+        <h2 class="section-title mb-3">Pertanyaan? Dijawab.</h2>
+        <p class="muted">Tidak menemukan yang Anda cari? Balai depan ramah kami senang membantu.</p>
+        <a href="{% url 'pages:contact' %}" class="btn-app mt-2"><i class="bi bi-headset"></i> Hubungi Kami</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="faq-item"><div class="faq-q">Apakah perawatan ini menyakitkan? <i class="bi bi-plus-lg"></i></div><div class="faq-a">Kami menggunakan teknik modern dan minim invasif serta anestesi lokal untuk menjaga setiap prosedur nyaman dan praktis tanpa nyeri.</div></div>
+        <div class="faq-item"><div class="faq-q">Bagaimana saya memesan janji temu? <i class="bi bi-plus-lg"></i></div><div class="faq-a">Cukup buat akun gratis dan pilih dokter gigi, layanan, tanggal dan waktu — memakan waktu kurang dari satu menit.</div></div>
+        <div class="faq-item"><div class="faq-q">Apakah Anda menerima asuransi? <i class="bi bi-plus-lg"></i></div><div class="faq-a">Ya, kami menerima sebagian besar penyedia asuransi besar dan menawarkan pembayaran UPI, kartu dan tunai.</div></div>
+        <div class="faq-item"><div class="faq-q">Bisakah saya mendapatkan estimasi biaya terlebih dahulu? <i class="bi bi-plus-lg"></i></div><div class="faq-a">Tentu — gunakan Estimasi Biaya AI bawaan kami untuk rentang harga instan yang disesuaikan untuk setiap perawatan.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="stat-strip d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div>
+        <h2 class="text-white fw-bold mb-1">Siap untuk senyum yang lebih sehat?</h2>
+        <p class="mb-0" style="opacity:.9;">Buat akun gratis dan pesan dalam kurang dari satu menit.</p>
+      </div>
+      <a href="{% url 'accounts:signup' %}" class="btn-ghost"><i class="bi bi-person-plus"></i> Mulai Gratis</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));
+</script>
+{% endblock %}
